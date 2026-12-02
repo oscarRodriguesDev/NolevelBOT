@@ -4,8 +4,10 @@ import { getToken } from "next-auth/jwt"
 
 const publicRoutes = [
   '/corporativo/chamado',
+  '/chamado-terceiros',
   '/corporativo/chatbot-app',
   '/corporativo/consulta',
+  '/corporativo/consulta-geral',
   '/oficina/chamado',
   '/oficina/chatbot-app',
   '/oficina/consulta',
