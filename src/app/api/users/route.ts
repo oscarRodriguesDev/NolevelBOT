@@ -139,12 +139,18 @@ export async function POST(req: NextRequest) {
         select: { plano: true },
       })
       const planoEmpresa = await getPlanoPorSlug(empresaComPlano?.plano)
+      if (!planoEmpresa) {
+        return NextResponse.json(
+          { error: `Plano "${empresaComPlano?.plano ?? "não definido"}" não encontrado. Cadastre o plano antes de criar usuários.` },
+          { status: 400 }
+        )
+      }
       const [totalGestores, totalAtendentes] = await Promise.all([
         prisma.user.count({ where: { empresaId: empresaID, role: "GESTOR" } }),
         prisma.user.count({ where: { empresaId: empresaID, role: "ATENDENTE" } }),
       ])
       const total = totalGestores + totalAtendentes
-      const limite = dentroDoLimiteDeUsuarios(planoEmpresa!, total)
+      const limite = dentroDoLimiteDeUsuarios(planoEmpresa, total)
       if (!limite.ok) {
         const nomePlano = planoEmpresa?.nome || "Start"
         return NextResponse.json(
@@ -156,12 +162,19 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const avatarUrl = await uploadFile({
-      bucket: "profile",
-      folder: "",
-      file,
-      defaultUrl: "../../../../public/users/default-avatar.png",
-    })
+    let avatarUrl = ""
+    try {
+      avatarUrl =
+        (await uploadFile({
+          bucket: "profile",
+          folder: "",
+          file,
+          defaultUrl: "",
+        })) || ""
+    } catch (uploadErr) {
+      console.error("UPLOAD AVATAR FALHOU (usando sem avatar):", uploadErr)
+      avatarUrl = ""
+    }
 
     const hashedPassword = await hash(password, 10)
 
@@ -186,6 +199,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(user, { status: 201 })
   } catch (error: any) {
+    console.error("POST /api/users erro:", error)
     if (error.code === "P2002") {
       return NextResponse.json(
         { error: "Email ou CPF já cadastrado" },
