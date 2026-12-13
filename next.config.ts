@@ -22,7 +22,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "wpiecnptksrnaipbfiwi.supabase.co",
+        hostname: "vpaxagmcytlybenzstpe.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
       {
@@ -34,7 +34,7 @@ const nextConfig = {
 
       {
         protocol: "https",
-        hostname: "itgagizimkgskiualdzx.supabase.co",
+        hostname: "vpaxagmcytlybenzstpe.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
     ],
