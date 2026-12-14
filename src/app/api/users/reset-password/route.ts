@@ -32,7 +32,7 @@ export async function PATCH(req: NextRequest) {
     const parsed = passwordSchema.safeParse(password)
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message || "Senha invalida" },
+        { error: parsed.error.issues?.[0]?.message || "Senha invalida" },
         { status: 400 }
       )
     }
