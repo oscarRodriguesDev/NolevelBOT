@@ -244,3 +244,17 @@
 - **WhatsApp/Telegram**: liberação por canal conforme plano precisa ser aplicada nos webhooks quando houver checkout real.
 - **Migração de empresas em extinção**: validar manualmente o fluxo de 30 dias e a escolha do plano migrado.
 - Documentar novos endpoints (`/api/planos`) no `/api-docs`.
+
+## 2026-12-13 — Recursos de usuario e controle de branch (branch `dikma` — CONCLUÍDO)
+
+### Estado final
+- **Recurso: Redefinicao de senha por nivel** implementado na branch `dikma`:
+  - API `PATCH /api/users/reset-password` com RBAC de hierarquia (GOD→todos abaixo, ADMIN→GESTOR/ATENDENTE empresa, GESTOR→ATENDENTE setor).
+  - Modal de redefinicao (nova senha / repita senha / toggle revelar senha / validacao de coincidencia).
+  - Botao cadeado "Redefinir senha" em `shared-usuarios.tsx` e `god/usuarios/page.tsx`.
+- **Recurso: Manual do Usuario** implementado:
+  - Pagina `/manual` com botao "Voltar ao sistema" / "Ir para o login" (conforme sessão).
+  - Item "Manual do Usuario" na sidebar para GOD, ADMIN, GESTOR e ATENDENTE.
+- **Arquivos de controle atualizados**: `memorias.md` e `checkpoints.md` registram as regras de controle (não mudar branch/commit sem pedido expresso) e as alterações realizadas.
+- **Documento local gitignorado**: `instrução de recuperação de senha.md` adicionado ao `.gitignore`.
+- **Build**: Turbopack compilou com sucesso. Erro pré-existente e não relacionado em `src/app/api/chat-oficina/route.ts` (`destinatarioCpf` inexistente no modelo `avisos`).

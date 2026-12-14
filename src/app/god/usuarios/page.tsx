@@ -4,9 +4,11 @@ import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { ROLE } from "@prisma/client"
-import { Pencil, Trash2, Check, X } from "lucide-react"
+import { Pencil, Trash2, Check, X, Lock } from "lucide-react"
 import { useHeader } from "../layout"
 import toast from "react-hot-toast"
+import { ModalResetSenha } from "@/app/components/modal-reset-senha"
+import { ROLES_HIERARCHY } from "@/lib/rbac"
 
 interface Empresa {
   id: string
@@ -54,6 +56,28 @@ export default function GodUsuariosPage() {
   }, [setHeader])
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editForm, setEditForm] = useState({ name: "", email: "" })
+  const [resetOpen, setResetOpen] = useState(false)
+  const [resetTarget, setResetTarget] = useState<Usuario | null>(null)
+
+  // GOD pode redefinir senha de qualquer usuario abaixo do seu nivel (nao outro GOD, nem a si mesmo)
+  function canResetPassword(u: Usuario) {
+    const me = session?.user
+    if (!me || u.id === (me as { id?: string }).id || u.role === "GOD") return false
+    const meRole = (me as { role?: string }).role as ROLE | undefined
+    if (!meRole) return false
+    return ROLES_HIERARCHY[meRole] > ROLES_HIERARCHY[u.role as ROLE]
+  }
+
+  // Abre o modal de redefinicao de senha
+  function openReset(user: Usuario) {
+    setResetTarget(user)
+    setResetOpen(true)
+  }
+
+  function closeReset() {
+    setResetOpen(false)
+    setResetTarget(null)
+  }
 
   useEffect(() => {
     if (status === "loading") return
@@ -241,6 +265,11 @@ export default function GodUsuariosPage() {
                           <button onClick={() => saveEdit(u.id)} className="p-1.5 rounded-lg transition-all hover:scale-105" style={{ color: "var(--status-completed)" }} title="Salvar">
                             <Check size={16} />
                           </button>
+                          {canResetPassword(u) && (
+                            <button onClick={() => openReset(u)} className="p-1.5 rounded-lg transition-all hover:scale-105" style={{ color: "var(--primary)" }} title="Redefinir senha">
+                              <Lock size={16} />
+                            </button>
+                          )}
                           <button onClick={cancelEdit} className="p-1.5 rounded-lg transition-all hover:scale-105" style={{ color: "var(--status-cancelled)" }} title="Cancelar">
                             <X size={16} />
                           </button>
@@ -295,6 +324,20 @@ export default function GodUsuariosPage() {
           </table>
         </div>
       )}
+
+      {resetTarget && (
+        <ModalResetSenha
+          open={resetOpen}
+          onClose={closeReset}
+          user={{
+            id: resetTarget.id,
+            name: resetTarget.name,
+            email: resetTarget.email,
+            role: resetTarget.role,
+          }}
+        />
+      )}
+
     </div>
   )
 }

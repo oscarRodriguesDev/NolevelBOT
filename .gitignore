@@ -65,3 +65,6 @@ tasks.txt
 .github/workflows/
 
 /app/ideias
+
+# Documento de instrucoes local (nao versionado, persiste nas branches locais)
+instrução de recuperação de senha.md

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Instruções — NoLevel Web</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+  @page {
+    size: A4;
+    margin: 20mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "NoLevel Web · Manual ADMIN / GESTOR / ATENDENTE · Página " counter(page) " de " counter(pages);
+      font-family: 'Inter', sans-serif;
+      font-size: 7pt;
+      color: #94a3b8;
+      letter-spacing: 0.3px;
+    }
+    @top-right {
+      content: "v1.0 — 13/12/2026";
+      font-family: 'Inter', sans-serif;
+      font-size: 7pt;
+      color: #cbd5e1;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    line-height: 1.62;
+    color: #334155;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Container centralizado com margens laterais consistentes ===== */
+  .document-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 6px;
+  }
+
+  /* ===== Capa ===== */
+  .cover {
+    text-align: center;
+    padding: 80px 20px 60px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 0;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, #f5f3ff 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cover .badge-cover {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #6d28d9;
+    background: #f5f3ff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid #e9d5ff;
+    margin-bottom: 24px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .cover h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34pt;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin: 0 0 14px 0;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    z-index: 1;
+    position: relative;
+  }
+
+  .cover .linha {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #6d28d9, #a855f7);
+    margin: 0 auto 24px auto;
+    border-radius: 2px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .cover .subtitulo {
+    font-size: 14pt;
+    color: #64748b;
+    margin-bottom: 40px;
+    font-weight: 400;
+    z-index: 1;
+    position: relative;
+  }
+
+  .cover .meta {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 9.5pt;
+    color: #475569;
+    background: #fafafa;
+    border: 1px solid #f1f5f9;
+    padding: 24px 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    z-index: 1;
+    position: relative;
+  }
+  .cover .meta strong { color: #1e1b4b; font-weight: 600; }
+  .cover .meta span { margin-left: 8px; font-weight: 400; color: #64748b; }
+
+  /* ===== Cabeçalhos de seção ===== */
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17pt;
+    font-weight: 700;
+    color: #1e1b4b;
+    border-left: 5px solid #6d28d9;
+    padding-left: 14px;
+    margin-top: 40px;
+    margin-bottom: 22px;
+    page-break-after: avoid;
+    letter-spacing: -0.3px;
+  }
+
+  h3 {
+    font-size: 12.5pt;
+    color: #334155;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 11pt;
+    color: #475569;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    page-break-after: avoid;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 7px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 7px 0 14px 24px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 6px;
+    text-align: justify;
+  }
+
+  /* ===== Tabelas ===== */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  th {
+    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    font-size: 9pt;
+  }
+  tr:nth-child(even) { background: #fafafa; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f5f3ff; }
+
+  /* ===== Badges ===== */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 50px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-right: 6px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .badge-admin { background: #2563eb; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
+  .badge-gestor { background: #059669; box-shadow: 0 2px 6px rgba(5,150,105,0.3); }
+  .badge-atendente { background: #d97706; box-shadow: 0 2px 6px rgba(217,119,6,0.3); }
+  .badge-god { background: #6d28d9; box-shadow: 0 2px 6px rgba(109,40,217,0.3); }
+
+  /* ===== Cartões de destaque ===== */
+  .card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    page-break-inside: avoid;
+  }
+  .card h4 { margin-top: 0; color: #1e1b4b; margin-bottom: 10px; font-size: 11pt; }
+  .card p { margin: 6px 0; font-size: 9.5pt; }
+
+  .highlight {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-left: 5px solid #d97706;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 0 10px 10px 0;
+    font-size: 9.5pt;
+    box-shadow: 0 4px 12px rgba(217,119,6,0.08);
+  }
+  .note {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-left: 5px solid #2563eb;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 0 10px 10px 0;
+    font-size: 9.5pt;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.08);
+  }
+  .highlight strong, .note strong { color: #1e1b4b; }
+
+  /* ===== Passos do modal ===== */
+  .modal-steps { margin: 14px 0; }
+  .modal-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 9.8pt;
+  }
+  .modal-step .num {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 10pt;
+    flex-shrink: 0;
+    margin-top: 1px;
+    box-shadow: 0 2px 6px rgba(109,40,217,0.3);
+  }
+  .modal-step .texto { text-align: justify; }
+
+  /* ===== Índice ===== */
+  .toc {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 26px 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  }
+  .toc h3 {
+    margin-top: 0;
+    color: #6d28d9;
+    font-size: 13pt;
+    border: none;
+    padding-bottom: 0;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc li {
+    margin-bottom: 9px;
+    font-size: 10pt;
+    color: #475569;
+    display: flex;
+    align-items: center;
+  }
+  .toc li:before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #6d28d9;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Grid de perfis ===== */
+  .perfis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .perfil-card {
+    background: #ffffff;
+    border: 1.5px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    page-break-inside: avoid;
+  }
+  .perfil-card h4 {
+    margin: 0 0 8px 0;
+    color: #1e1b4b;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  .perfil-card p {
+    margin: 0;
+    font-size: 8.8pt;
+    color: #64748b;
+    line-height: 1.5;
+  }
+
+  /* ===== Lista de regras ===== */
+  .regras-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  .regras-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 9.5pt;
+  }
+  .regras-list li strong { color: #1e1b4b; }
+
+  /* ===== Rodapé ===== */
+  footer {
+    margin-top: 50px;
+    padding-top: 18px;
+    border-top: 1.5px solid #e2e8f0;
+    font-size: 7pt;
+    color: #94a3b8;
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  .strong-text { font-weight: 700; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; }
+    .cover { page-break-after: always; }
+    h2, h3, h4 { page-break-after: avoid; }
+    table, .card, .highlight, .note, .modal-steps, .perfil-card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="document-container">
+
+  <!-- ========== CAPA ========== -->
+  <div class="cover">
+    <span class="badge-cover">NOLEVEL WEB · MANUAL DO USUÁRIO</span>
+    <h1>Manual de Instruções</h1>
+    <div class="linha"></div>
+    <div class="subtitulo">Plataforma de Gestão de Atendimento</div>
+    <div class="meta">
+      <div><strong>Público-alvo:</strong> <span>ADMIN · GESTOR · ATENDENTE</span></div>
+      <div><strong>Versão:</strong> <span>1.0</span></div>
+      <div><strong>Data:</strong> <span>13/12/2026</span></div>
+      <div><strong>Recurso:</strong> <span>Redefinição de Senha por Nível</span></div>
+    </div>
+  </div>
+
+  <!-- ========== ÍNDICE ========== -->
+  <div class="toc">
+    <h3>Índice</h3>
+    <ul>
+      <li>1. Apresentação</li>
+      <li>2. Perfis de Usuário</li>
+      <li>3. Primeiro Acesso</li>
+      <li>4. Painel Inicial / Minha Empresa</li>
+      <li>5. Gestão de Usuários</li>
+      <li>6. 🔑 Redefinição de Senha (Novo Recurso)</li>
+      <li>7. Chamados (Tickets)</li>
+      <li>8. Perfil do Usuário Logado</li>
+      <li>9. Matriz de Permissões</li>
+      <li>10. Dicas e Boas Práticas</li>
+      <li>11. Suporte</li>
+    </ul>
+  </div>
+
+  <!-- ========== 1. APRESENTAÇÃO ========== -->
+  <h2>1. Apresentação</h2>
+  <p>O <strong>NoLevel Web</strong> é a plataforma de gestão de atendimento (chamados/tickets), usuários, empresas e módulos do ecossistema NoLevel. Este manual orienta os usuários com perfil <strong>ADMIN</strong>, <strong>GESTOR</strong> e <strong>ATENDENTE</strong> no uso das funcionalidades disponíveis pela interface web.</p>
+
+  <!-- ========== 2. PERFIS ========== -->
+  <h2>2. Perfis de Usuário</h2>
+  <div class="perfis-grid">
+    <div class="perfil-card">
+      <h4><span class="badge badge-admin">ADMIN</span>Gerente da Empresa</h4>
+      <p>Gestão completa da própria empresa: usuários, planos, webhooks e chamados de todos os setores.</p>
+    </div>
+    <div class="perfil-card">
+      <h4><span class="badge badge-gestor">GESTOR</span>Gestor de Setor</h4>
+      <p>Gerencia atendentes do próprio setor e empresa, acompanha chamados do seu escopo.</p>
+    </div>
+    <div class="perfil-card">
+      <h4><span class="badge badge-atendente">ATENDENTE</span>Atendente de Chamados</h4>
+      <p>Abre e acompanha chamados atribuídos a ele e ao seu setor.</p>
+    </div>
+  </div>
+
+  <!-- ========== 3. PRIMEIRO ACESSO ========== -->
+  <h2>3. Primeiro Acesso</h2>
+  <ol>
+    <li>Acesse a URL da plataforma fornecida pela sua empresa.</li>
+    <li>Informe seu <strong>e-mail</strong> e <strong>senha</strong> cadastrados.</li>
+    <li>Após o login, você será redirecionado para o painel inicial conforme seu perfil.</li>
+  </ol>
+  <div class="note"><strong>Bloqueio por pagamento:</strong> se a empresa estiver com status de pagamento atrasado, cancelado ou reembolsado, o acesso pode ser restrito. Entre em contato com o ADMIN da empresa.</div>
+
+  <!-- ========== 4. PAINEL INICIAL ========== -->
+  <h2>4. Painel Inicial / Minha Empresa</h2>
+  <p>Disponível para <strong>ADMIN e GESTOR</strong>.</p>
+  <h4>O que você encontra por perfil:</h4>
+  <ul>
+    <li><strong>ADMIN:</strong> dados da empresa (nome, CNPJ, setores, logo); plano contratado e status do pagamento; dados de assinatura; URLs e tokens de webhook dos módulos contratados; gestão de usuários da empresa.</li>
+    <li><strong>GESTOR:</strong> dados da empresa vinculada; setor de atuação; lista de atendentes do seu setor; chamados do seu setor.</li>
+    <li><strong>ATENDENTE:</strong> tela principal de abertura e acompanhamento de chamados.</li>
+  </ul>
+
+  <!-- ========== 5. GESTÃO DE USUÁRIOS ========== -->
+  <h2>5. Gestão de Usuários</h2>
+  <h3>Onde encontrar</h3>
+  <ul>
+    <li><strong>ADMIN:</strong> menu lateral &gt; Usuários (corporativo ou oficina).</li>
+    <li><strong>GESTOR:</strong> menu lateral &gt; Usuários (apenas atendentes do seu setor).</li>
+    <li><strong>ATENDENTE:</strong> não tem acesso à lista de usuários.</li>
+  </ul>
+
+  <h3>Criar usuário (ADMIN e GESTOR)</h3>
+  <ol>
+    <li>Acesse a página de <strong>Usuários</strong>.</li>
+    <li>Clique em <strong>Criar Usuário</strong>.</li>
+    <li>Preencha: nome, e-mail, CPF, cargo (papel), setor e senha inicial.</li>
+  </ol>
+  <div class="highlight"><strong>Regras importantes:</strong><br>
+  • <strong>ADMIN</strong> pode criar GESTOR e ATENDENTE da própria empresa.<br>
+  • <strong>GESTOR</strong> pode criar apenas ATENDENTE do seu próprio setor e empresa.<br>
+  • CPF e e-mail devem ser únicos no sistema.</div>
+
+  <h3>Editar usuário</h3>
+  <ol>
+    <li>Na lista de usuários, clique no botão <strong>Editar</strong> (ícone de lápis 📝) ao lado do usuário desejado.</li>
+    <li>A linha entra em modo de edição. Altere os campos necessários (nome, e-mail, CPF, setor).</li>
+    <li>Clique em <strong>Salvar</strong> (✅) para confirmar ou <strong>Cancelar</strong> (❌) para descartar.</li>
+  </ol>
+  <div class="note"><strong>Restrição:</strong> um usuário não pode editar a si mesmo nesta tela. Para alterar seus próprios dados, use o menu Perfil.</div>
+
+  <h3>Excluir usuário (ADMIN e GESTOR)</h3>
+  <ol>
+    <li>Na lista de usuários, clique em <strong>Excluir</strong> (ícone de lixeira 🗑️).</li>
+    <li>Confirme a exclusão na caixa de diálogo.</li>
+  </ol>
+  <div class="highlight"><strong>Regras de exclusão:</strong><br>
+  • <strong>ADMIN</strong> pode excluir GESTOR e ATENDENTE da própria empresa.<br>
+  • <strong>GESTOR</strong> pode excluir ATENDENTE do próprio setor e empresa.<br>
+  • Não é possível excluir o último ADMIN ou GESTOR da empresa (o sistema impede para evitar que a empresa fique sem responsável).</div>
+
+  <!-- ========== 6. REDEFINIÇÃO DE SENHA ========== -->
+  <h2>6. 🔑 Redefinição de Senha (Novo Recurso)</h2>
+  <p>Permite que um usuário de <strong>nível acima</strong> redefina a senha de um usuário de <strong>nível abaixo</strong>, sem precisar saber a senha antiga.</p>
+
+  <h3>Quem pode redefinir a senha de quem</h3>
+  <table>
+    <thead>
+      <tr><th>Quem está logado</th><th>Pode redefinir senha de</th><th>Escopo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge badge-god">GOD</span>Master</td><td>ADMIN, GESTOR, ATENDENTE</td><td>Qualquer empresa</td></tr>
+      <tr><td><span class="badge badge-admin">ADMIN</span></td><td>GESTOR, ATENDENTE</td><td>Apenas sua empresa</td></tr>
+      <tr><td><span class="badge badge-gestor">GESTOR</span></td><td>ATENDENTE</td><td>Sua empresa e seu setor</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Como redefinir a senha — passo a passo</h3>
+  <div class="modal-steps">
+    <div class="modal-step"><span class="num">1</span><span class="texto">Acesse a página de <strong>Usuários</strong>.</span></div>
+    <div class="modal-step"><span class="num">2</span><span class="texto">Na linha do usuário alvo, clique em <strong>Editar</strong> (lápis 📝) para entrar no modo de edição inline.</span></div>
+    <div class="modal-step"><span class="num">3</span><span class="texto">Ao lado dos botões Salvar e Cancelar, aparecerá o botão <strong>Redefinir senha</strong> (ícone de cadeado 🔒).</span></div>
+    <div class="modal-step"><span class="num">4</span><span class="texto">Clique no cadeado. Será aberto um modal com:</span></div>
+    <div class="modal-step" style="margin-left: 40px;"><span class="texto">• <strong>Nova senha</strong> — campo de texto (mínimo 6 caracteres)</span></div>
+    <div class="modal-step" style="margin-left: 40px;"><span class="texto">• <strong>Repita a senha</strong> — campo de confirmação</span></div>
+    <div class="modal-step" style="margin-left: 40px;"><span class="texto">• <strong>👁️ Olho</strong> ao lado de cada campo — clique para revelar ou ocultar a senha enquanto digita</span></div>
+    <div class="modal-step" style="margin-left: 40px;"><span class="texto">• <strong>Confirmar Mudança</strong> — botão para salvar</span></div>
+    <div class="modal-step"><span class="num">5</span><span class="texto">Digite a nova senha nos dois campos.</span></div>
+    <div class="modal-step"><span class="num">6</span><span class="texto">O sistema verifica automaticamente se as senhas coincidem. Caso contrário, exibe erro e bloqueia a confirmação.</span></div>
+    <div class="modal-step"><span class="num">7</span><span class="texto">Clique em <strong>Confirmar Mudança</strong>.</span></div>
+    <div class="modal-step"><span class="num">8</span><span class="texto">Uma mensagem de sucesso confirma que a senha foi redefinida.</span></div>
+  </div>
+
+  <div class="highlight"><strong>Limitações:</strong><br>
+  • Não é possível redefinir a senha de outro usuário GOD.<br>
+  • Não é possível redefinir a própria senha por este endpoint (use o menu Perfil do usuário logado).<br>
+  • GESTOR só pode redefinir senha de atendentes do seu próprio setor.</div>
+
+  <!-- ========== 7. CHAMADOS ========== -->
+  <h2>7. Chamados (Tickets)</h2>
+  <h3>Abrir um chamado (Todos os perfis)</h3>
+  <ol>
+    <li>Acesse a tela de abertura de chamado (menu ou botão "Novo Chamado").</li>
+    <li>Preencha: título, descrição do problema, setor, prioridade (baixa, normal, alta, crítica).</li>
+    <li>Se for chamado de terceiro (colaborador sem cadastro no sistema), informe nome e matrícula/CPF.</li>
+    <li>Anexe arquivos, se necessário.</li>
+    <li>Clique em <strong>Abrir Chamado</strong>.</li>
+  </ol>
+  <h3>Acompanhar chamados</h3>
+  <ul>
+    <li><strong>ATENDENTE:</strong> vê os chamados atribuídos a ele e do seu setor.</li>
+    <li><strong>GESTOR:</strong> vê todos os chamados do seu setor e empresa.</li>
+    <li><strong>ADMIN:</strong> vê todos os chamados da empresa.</li>
+  </ul>
+  <p>Use os filtros de status (Novo, Em Atendimento, Aguardando, Concluído, Cancelado) e busca por número do ticket, nome ou CPF.</p>
+
+  <!-- ========== 8. PERFIL LOGADO ========== -->
+  <h2>8. Perfil do Usuário Logado</h2>
+  <p>Acesse pelo menu superior ou canto da tela &gt; <strong>Meu Perfil</strong>.</p>
+  <p>O que pode ser alterado:</p>
+  <ul>
+    <li>Nome completo</li>
+    <li>E-mail</li>
+    <li>Senha (exige confirmação da senha atual)</li>
+    <li>Foto de avatar</li>
+  </ul>
+  <div class="note">Se alterar o e-mail ou a senha, o sistema pode solicitar reautenticação.</div>
+
+  <!-- ========== 9. MATRIZ DE PERMISSÕES ========== -->
+  <h2>9. Matriz de Permissões</h2>
+  <table>
+    <thead>
+      <tr><th>Ação</th><th>ADMIN</th><th>GESTOR</th><th>ATENDENTE</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ver todos os usuários da empresa</td><td>✅</td><td>Apenas do seu setor</td><td>❌</td></tr>
+      <tr><td>Criar usuário</td><td>GESTOR e ATENDENTE</td><td>ATENDENTE do seu setor</td><td>❌</td></tr>
+      <tr><td>Editar usuário</td><td>GESTOR e ATENDENTE</td><td>ATENDENTE do seu setor</td><td>❌</td></tr>
+      <tr><td>Excluir usuário</td><td>GESTOR e ATENDENTE</td><td>ATENDENTE do seu setor</td><td>❌</td></tr>
+      <tr><td>Redefinir senha de outro</td><td>GESTOR e ATENDENTE</td><td>ATENDENTE do seu setor</td><td>❌</td></tr>
+      <tr><td>Ver/gerenciar plano da empresa</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Ver webhooks/tokens</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Abrir chamados</td><td>✅</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Ver todos chamados da empresa</td><td>✅</td><td>Do seu setor</td><td>Próprios e setor</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ========== 10. DICAS ========== -->
+  <h2>10. Dicas e Boas Práticas</h2>
+  <ul>
+    <li><strong>Senhas:</strong> use senhas fortes (mínimo 6 caracteres, combine letras, números e símbolos). Não compartilhe sua senha.</li>
+    <li><strong>CPF único:</strong> cada usuário deve ter um CPF único no sistema.</li>
+    <li><strong>Setor do GESTOR:</strong> atendentes criados por um gestor ficam automaticamente no setor desse gestor.</li>
+    <li><strong>Último administrador:</strong> o sistema impede a exclusão do último ADMIN ou GESTOR para não deixar a empresa sem responsável.</li>
+    <li><strong>Logout:</strong> use o botão de sair no canto superior direito ao terminar o atendimento, especialmente em computadores compartilhados.</li>
+  </ul>
+
+  <!-- ========== 11. SUPORTE ========== -->
+  <h2>11. Suporte</h2>
+  <p>Em caso de dúvidas ou problemas com acesso, entre em contato com o <strong>ADMIN da sua empresa</strong> ou com o suporte técnico do NoLevel.</p>
+
+  <footer>
+    Documento gerado automaticamente — Não é parte do repositório versionado do projeto.<br>
+    NoLevel Web &copy; 2026 — Manual para ADMIN, GESTOR e ATENDENTE
+  </footer>
+
+</div>
+
+</body>
+</html>

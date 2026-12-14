@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { LuMenu, LuX, LuTickets, LuBell, LuUsers, LuHouse, LuSettings, LuBuilding2, LuWrench, LuCalendarCheck, LuChevronDown, LuChevronRight, LuHeadphones, LuTruck, LuGlobe, LuBug, LuStore } from 'react-icons/lu'
+import { LuMenu, LuX, LuTickets, LuBell, LuUsers, LuHouse, LuSettings, LuBuilding2, LuWrench, LuCalendarCheck, LuChevronDown, LuChevronRight, LuHeadphones, LuTruck, LuGlobe, LuBug, LuStore, LuBookOpen } from 'react-icons/lu'
 import { useSession } from 'next-auth/react'
 import { ROLE } from '@prisma/client'
 import packageJson from '../../../package.json'
@@ -281,6 +281,22 @@ export function Sidebar() {
               <p className="text-sm opacity-50 px-4 py-3 text-center">
                 Nenhum módulo disponível
               </p>
+            )}
+
+            {/* Manual — visível para GOD, ADMIN, GESTOR e ATENDENTE */}
+            {userRole && ["GOD", "ADMIN", "GESTOR", "ATENDENTE"].includes(userRole) && (
+              <div className="ml-2 space-y-1 border-l-2 pl-3"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <Link
+                  href="/manual"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-300 group opacity-75 hover:opacity-100"
+                >
+                  <LuBookOpen size={17} className="flex-shrink-0" />
+                  <span className="text-sm">Manual do Usuário</span>
+                </Link>
+              </div>
             )}
           </nav>
 

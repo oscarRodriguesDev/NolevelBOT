@@ -362,3 +362,25 @@
 - **Testes** `src/__tests__/tickets-busca.test.ts` (8): 401, 400, ticket, nome, CPF mascarado → dígitos, matrícula via colaborador, setor p/ ATENDENTE e ausência p/ ADMIN, 500 em erro de banco. Asserts estruturais do `where` via helpers (`getAnd`/`getOrClause`/`getColaboradorOr`).
 - **Resultado**: `npm run build` ok (75 rotas, inclui `/api/tickets/busca`); `npx vitest run` **385/385 passando** (24 arquivos).
 - **Pendências/observações**: `GET /api/tickets/search?cpf=/?ticket=` segue **sem filtro de empresa** (vazamento entre empresas em endpoints públicos) — fora de escopo, não alterado; buscar se o usuário pedir. Comando git pendente (commitar na branch `dikma` quando o usuário pedir).
+
+## Sessão 2026-12-13 — Regras de controle e recursos de usuario (branch `dikma`)
+
+- **Regras de controle (aplicadas a arquivos de controle)**:
+  - NUNCA mudar de branch sem pedido expresso do usuário.
+  - NUNCA commitar (local ou remoto) sem pedido expresso do usuário.
+  - Fazer somente o que o usuário pedir, nada mais, nenhuma iniciativa não solicitada.
+
+- **Recurso: Redefinicao de senha por nivel**:
+  - `src/app/api/users/reset-password/route.ts` (NOVO): `PATCH /api/users/reset-password` — GOD redefine ADMIN/GESTOR/ATENDENTE (qualquer empresa); ADMIN redefine GESTOR/ATENDENTE (propria empresa); GESTOR redefine ATENDENTE (propria empresa e setor). Bloqueia auto-redefinicao e redefinicao de GOD. Valida senha minima 6 chars.
+  - `src/app/components/modal-reset-senha.tsx` (NOVO): modal com labels "Nova senha" e "Repita a senha", toggle revelacao (olho), botao Confirmar Mudanca, validacao de coincidencia no frontend e feedback via toast.
+  - `src/app/components/shared-usuarios.tsx` (ALTERADO): botao cadeado "Redefinir senha" na linha de edicao inline (modulos Corporativo/Oficina), visível quando o logado pode redefinir aquele usuario. Modal renderizado via portal.
+  - `src/app/god/usuarios/page.tsx` (ALTERADO): mesmo botao cadeado na pagina `/god/usuarios` (GOD). Modal renderizado via portal.
+
+- **Recurso: Manual do Usuario acessível pelo sistema**:
+  - `src/app/manual/page.tsx` (NOVO): pagina Next.js com manual completo (ADMIN/GESTOR/ATENDENTE). Botao "Voltar ao sistema" / "Ir para o login" no cabecalho, redirecionando por role (GOD → /god/dashboard, demais → /dashboard, nao logado → /login).
+  - `src/app/components/sidebar.tsx` (ALTERADO): item "Manual do Usuario" (icone Livro Aberto) adicionado à navegacao lateral, visível para GOD, ADMIN, GESTOR e ATENDENTE.
+
+- **Documento local (gitignorado)**:
+  - `.gitignore` (ALTERADO): ignora `instrução de recuperação de senha.md`.
+  - `instrução de recuperação de senha.md` (NOVO, gitignorado): persiste na maquina local em todas as branches, nao sobe ao remoto.
+  - `MANUAL_USUARIOS.html` e `MANUAL_USUARIOS.md` (NOVO, raiz): versao para impressao/PDF do manual.

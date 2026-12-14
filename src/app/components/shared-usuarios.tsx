@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { ROLE } from '@prisma/client'
-import { Pencil, Trash2, Check, X, Users } from 'lucide-react'
+import { Pencil, Trash2, Check, X, Users, Lock } from 'lucide-react'
 import toast from 'react-hot-toast'
-import { roleParaDisplay } from '@/lib/rbac'
+import { roleParaDisplay, ROLES_HIERARCHY } from '@/lib/rbac'
+import { ModalResetSenha } from './modal-reset-senha'
 
 interface UserItem {
   id: string
@@ -37,6 +38,30 @@ export default function SharedUsuariosPage({ setHeader, redirectBase }: Props) {
 
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editForm, setEditForm] = useState({ name: '', email: '', cpf: '', setor: '' })
+  const [resetOpen, setResetOpen] = useState(false)
+  const [resetTarget, setResetTarget] = useState<UserItem | null>(null)
+
+  // Verifica se o usuario logado pode redefinir a senha do alvo (hierarquia + escopo)
+  function canResetPassword(u: UserItem) {
+    const me = session?.user
+    if (!me || u.id === currentUserId || u.role === 'GOD') return false
+    const meRole = me.role as ROLE
+    if (!(ROLES_HIERARCHY[meRole] > ROLES_HIERARCHY[u.role])) return false
+    if (meRole !== 'GOD' && u.empresaId !== me.empresaId) return false
+    if (meRole === 'GESTOR' && u.setor !== me.setor) return false
+    return true
+  }
+
+  // Abre o modal de redefinicao de senha do usuario
+  function openReset(user: UserItem) {
+    setResetTarget(user)
+    setResetOpen(true)
+  }
+
+  function closeReset() {
+    setResetOpen(false)
+    setResetTarget(null)
+  }
 
   useEffect(() => {
     if (status === 'loading') return
@@ -116,7 +141,8 @@ export default function SharedUsuariosPage({ setHeader, redirectBase }: Props) {
   }
 
   return (
-    <main className="min-h-screen px-4 sm:px-6 lg:px-8 py-6 sm:py-10 transition-colors duration-300"
+    <>
+      <main className="min-h-screen px-4 sm:px-6 lg:px-8 py-6 sm:py-10 transition-colors duration-300"
       style={{ backgroundColor: 'var(--background)', color: 'var(--foreground)' }}>
       <div className="max-w-6xl mx-auto">
 
@@ -188,6 +214,9 @@ export default function SharedUsuariosPage({ setHeader, redirectBase }: Props) {
                         <td className="px-4 py-2 text-center">
                           <div className="flex items-center justify-center gap-1">
                             <button onClick={() => saveEdit(u.id)} className="p-1.5 rounded-lg hover:bg-[var(--success-light)] transition-all" style={{ color: 'var(--status-completed)' }} title="Salvar"><Check size={14} /></button>
+                            {canResetPassword(u) && (
+                              <button onClick={() => openReset(u)} className="p-1.5 rounded-lg hover:bg-[var(--warning-light)] transition-all" style={{ color: 'var(--primary)' }} title="Redefinir senha"><Lock size={14} /></button>
+                            )}
                             <button onClick={cancelEdit} className="p-1.5 rounded-lg hover:bg-[var(--error-light)] transition-all" style={{ color: 'var(--status-cancelled)' }} title="Cancelar"><X size={14} /></button>
                           </div>
                         </td>
@@ -228,5 +257,14 @@ export default function SharedUsuariosPage({ setHeader, redirectBase }: Props) {
         )}
       </div>
     </main>
+
+    {resetTarget && (
+      <ModalResetSenha
+        open={resetOpen}
+        onClose={closeReset}
+        user={{ id: resetTarget.id, name: resetTarget.name, email: resetTarget.email, role: resetTarget.role }}
+      />
+    )}
+    </>
   )
 }
