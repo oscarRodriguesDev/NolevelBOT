@@ -20,6 +20,9 @@ export async function PATCH(req: NextRequest) {
 
   const { session, error } = await getServerSessionRBAC(["GOD", "ADMIN", "GESTOR"])
   if (error) return error
+  if (!session) {
+    return NextResponse.json({ error: "Não autenticado" }, { status: 401 })
+  }
 
   try {
     const body = await req.json()
