@@ -34,6 +34,51 @@ export function UserProfileModal({ open, onClose }: Props) {
   const [isDark, setIsDark] = useState(false)
   const [formMessage, setFormMessage] = useState<{ type: "error" | "success"; text: string } | null>(null)
 
+  // Comprime/redimensiona imagem para evitar 413 no servidor (Vercel limite ~4.5MB)
+  function compressImage(file: File, maxWidth = 1200, quality = 0.8): Promise<File> {
+    return new Promise((resolve) => {
+      const img = new Image()
+      img.src = URL.createObjectURL(file)
+      img.onload = () => {
+        const canvas = document.createElement("canvas")
+        let width = img.width
+        let height = img.height
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width)
+          width = maxWidth
+        }
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext("2d")
+        if (!ctx) {
+          resolve(file)
+          return
+        }
+        ctx.drawImage(img, 0, 0, width, height)
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file)
+              return
+            }
+            const compressed = new File([blob], file.name, {
+              type: file.type || "image/jpeg",
+              lastModified: Date.now(),
+            })
+            URL.revokeObjectURL(img.src)
+            resolve(compressed)
+          },
+          file.type || "image/jpeg",
+          quality
+        )
+      }
+      img.onerror = () => {
+        URL.revokeObjectURL(img.src)
+        resolve(file)
+      }
+    })
+  }
+
   // 1. Lógica de Montagem e Tema
   useEffect(() => {
     setMounted(true)
@@ -88,13 +133,20 @@ export function UserProfileModal({ open, onClose }: Props) {
     setFormMessage(null)
     setLoading(true)
 
+    let fileToUpload = avatarFile
+    if (isAvatarChanged && avatarFile) {
+      fileToUpload = await compressImage(avatarFile, 1200, 0.8)
+    }
+
     try {
       const formData = new FormData()
 
       if (isNameChanged) formData.append("name", name.trim())
       if (isEmailChanged) formData.append("email", email.trim())
       if (isChangingPassword) formData.append("password", password)
-      if (isAvatarChanged) formData.append("avatarFile", avatarFile)
+      if (isAvatarChanged && fileToUpload) {
+        formData.append("avatarFile", fileToUpload)
+      }
 
       if (isEmailChanged || isChangingPassword) {
         formData.append("currentPassword", currentPassword)

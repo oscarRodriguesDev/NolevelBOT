@@ -384,3 +384,14 @@
   - `.gitignore` (ALTERADO): ignora `instrução de recuperação de senha.md`.
   - `instrução de recuperação de senha.md` (NOVO, gitignorado): persiste na maquina local em todas as branches, nao sobe ao remoto.
   - `MANUAL_USUARIOS.html` e `MANUAL_USUARIOS.md` (NOVO, raiz): versao para impressao/PDF do manual.
+
+## Sessão 2026-12-13 — Compressao de imagem no upload de avatar (branch `dikma`)
+
+- `src/app/components/modal-edit-user.tsx` (ALTERADO): adicionada funcao `compressImage(file, maxWidth=1200, quality=0.8)` que redimensiona e comprime a imagem via canvas antes do envio. O `handleSubmit` agora comprime o `avatarFile` antes de anexar ao FormData, evitando o erro 413 (Payload Too Large) da Vercel (limite ~4.5MB no body de funcoes serverless) quando o usuario troca a foto de perfil.
+
+## REGRA DE CONTROLE — COMMIT (OBRIGATORIO)
+
+- NUNCA fazer commit (local ou remoto) sem pedido expresso do usuario.
+- NUNCA mudar de branch sem pedido expresso do usuario.
+- Fazer somente o que o usuario pedir, nada mais, nenhuma iniciativa não solicitada.
+- Todas as alteracoes permanecem sem commit na branch local ate solicitaçao explícita.

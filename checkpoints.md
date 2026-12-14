@@ -258,3 +258,17 @@
 - **Arquivos de controle atualizados**: `memorias.md` e `checkpoints.md` registram as regras de controle (não mudar branch/commit sem pedido expresso) e as alterações realizadas.
 - **Documento local gitignorado**: `instrução de recuperação de senha.md` adicionado ao `.gitignore`.
 - **Build**: Turbopack compilou com sucesso. Erro pré-existente e não relacionado em `src/app/api/chat-oficina/route.ts` (`destinatarioCpf` inexistente no modelo `avisos`).
+
+## 2026-12-13 — Compressao de imagem no upload de avatar (branch `dikma` — CONCLUÍDO)
+
+### Estado final
+- Adicionada funcao `compressImage` em `src/app/components/modal-edit-user.tsx` que redimensiona a imagem para max 1200px e qualidade 0.8 via canvas antes do envio no FormData.
+- O `handleSubmit` agora usa a versão comprimida do avatar, evitando erro 413 (Payload Too Large) da Vercel ao trocar foto de perfil.
+- Arquivo de controle `memorias.md` atualizado com o registro desta alteracao.
+
+## REGRA DE CONTROLE — COMMIT (OBRIGATORIO)
+
+- NUNCA fazer commit (local ou remoto) sem pedido expresso do usuario.
+- NUNCA mudar de branch sem pedido expresso do usuario.
+- Fazer somente o que o usuario pedir, nada mais, nenhuma iniciativa não solicitada.
+- Todas as alteracoes permanecem sem commit na branch local ate solicitacao explícita.
